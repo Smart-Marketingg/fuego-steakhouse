@@ -160,6 +160,9 @@ src="https://www.facebook.com/tr?id=603324592033992&ev=PageView&noscript=1"/></n
       if (fgCard) fgCard.parentNode.href = 'https://www.opentable.com/restref/client/?rid=1473520&dateTime=' + friendsgivingDay() + 'T19:00&partySize=2';
     });
     var thanksgivingEnds = Date.parse('2026-11-27T05:00:00Z');
+    var toyDriveEnds = Date.parse('2026-12-12T05:00:00Z');
+    var santaEnds = Date.parse('2026-12-26T05:00:00Z');
+    var holidayEnds = Date.parse('2027-01-01T05:00:00Z');
     var IGNITE_URL = 'https://www.carsandsocial.com/event-details/ignite/form';
     var img = document.getElementById('promoImg');
     var link = document.getElementById('promoLink');
@@ -278,6 +281,37 @@ src="https://www.facebook.com/tr?id=603324592033992&ev=PageView&noscript=1"/></n
       img.src = 'assets/promo-thanksgiving-nov26.png';
       img.alt = 'Celebrate Thanksgiving at Fuego — Thursday, November 26. Full menu available. Reserve your table. Fuego Steakhouse & Bar, 921 JFK Blvd, North Bergen, NJ. (201) 455-6055.';
       link.href = 'https://www.opentable.com/restref/client/?rid=1473520&dateTime=2026-11-26T17:00&partySize=2';
+      open();
+    } else if (now < holidayEnds) {
+      /* December holidays. Events take the popup one at a time (midnight Eastern boundaries):
+         Comedy Toy Drive through Fri Dec 11 → Christmas Night with Santa through Fri Dec 25 → New Year's Eve (video flyer) through Thu Dec 31.
+         The Christmas Gift Card Promo runs all of December, so it shares every window: alternate in order per visit — the event, then gift cards. */
+      var xSeq = 0;
+      try { xSeq = parseInt(localStorage.getItem('fuegoHolidaySeq') || '0', 10) || 0; localStorage.setItem('fuegoHolidaySeq', String(xSeq + 1)); } catch (e) {}
+      if (xSeq % 2 === 1) {
+        img.src = 'assets/promo-giftcard-dec.jpg';
+        img.alt = 'Fuego Steakhouse & Bar Christmas Gift Card Promo — get a 10% bonus voucher, valid through December. Buy a $50 gift card, get a $5 voucher; $100, get $10; $150, get $15; $200, get $20. Voucher must be used in full on one check. Limit one per check. Valid on your next visit.';
+        link.href = 'gift-cards.html';
+        link.removeAttribute('target');
+      } else if (now < toyDriveEnds) {
+        img.src = 'assets/promo-toydrive-dec11.jpg';
+        img.alt = 'Holiday Happy Hour Comedy Toy Drive, hosted by VJ & Fernando Uribe — Fri Dec 11, 2026, 7 PM to 1 AM. Live comedy 7:30 to 9 PM with Vic Cedeño and Laz Vic, comedy host Mario Lucena. DJ Oz 9 PM till closing. No cover, bring one new unwrapped toy per person. Reserve your table: DM @vjlocalcelebrities, Fernando: 201-993-8623, Fuego: 201-455-6055. Mention the Toy Drive when reserving. 921 John F. Kennedy Blvd, North Bergen, NJ 07047. Free parking, valet parking.';
+        link.href = 'https://www.opentable.com/restref/client/?rid=1473520&dateTime=2026-12-11T19:00&partySize=2';
+      } else if (now < santaEnds) {
+        img.src = 'assets/promo-santa-dec25.jpg';
+        img.alt = 'Christmas Night with Santa at Fuego Steakhouse & Bar — Friday, Dec 25, 2026, Christmas Day. Photos with Santa, live raffles, holiday cocktails, DJ and dancing. 921 John F. Kennedy Blvd, North Bergen, NJ. Reserve: 201-455-6055.';
+        link.href = 'https://www.opentable.com/restref/client/?rid=1473520&dateTime=2026-12-25T19:00&partySize=2';
+      } else {
+        /* Tickets are sold at the restaurant only, so this one goes to the contact page instead of OpenTable. */
+        var nyeVid = document.getElementById('promoVid');
+        img.hidden = true;
+        nyeVid.poster = 'assets/promo-nye-dec31.jpg';
+        nyeVid.src = 'assets/promo-nye-dec31.mp4';
+        nyeVid.hidden = false;
+        nyeVid.setAttribute('aria-label', 'New Year\u2019s Eve Party, Cheers to 2027 — Thursday, Dec 31, 8 PM to midnight. Tickets: adults $175, kids $100. Live entertainment and raffles. All included: dinner, open bar, 12 lucky grapes, champagne toast at midnight. Tickets are selling fast, buy yours at the restaurant. 921 John F. Kennedy Blvd, North Bergen, NJ. Reserve 201-455-6055.');
+        link.href = 'contact.html';
+        link.removeAttribute('target');
+      }
       open();
     } else {
       /* Evergreen: Ladies' Night — every Thursday 7–11 PM. Prefills the next Thursday at 7 PM. */
@@ -503,6 +537,18 @@ src="https://www.facebook.com/tr?id=603324592033992&ev=PageView&noscript=1"/></n
           </a>
           <a class="upcoming-flyer" href="https://www.opentable.com/restref/client/?rid=1473520&amp;dateTime=2026-11-26T17:00&amp;partySize=2" target="_blank" rel="noopener" data-ends="2026-11-27T05:00:00Z">
             <img src="assets/promo-thanksgiving-nov26.png" alt="Celebrate Thanksgiving at Fuego — Thursday, November 26. Full menu available. Reserve your table. Fuego Steakhouse & Bar, 921 JFK Blvd, North Bergen, NJ. (201) 455-6055." loading="lazy">
+          </a>
+          <a class="upcoming-flyer" href="gift-cards.html" data-ends="2027-01-01T05:00:00Z">
+            <img src="assets/promo-giftcard-dec.jpg" alt="Fuego Steakhouse &amp; Bar Christmas Gift Card Promo — get a 10% bonus voucher, valid through December. Buy a $50 gift card, get a $5 voucher; $100, get $10; $150, get $15; $200, get $20. Voucher must be used in full on one check. Limit one per check. Valid on your next visit." loading="lazy">
+          </a>
+          <a class="upcoming-flyer" href="https://www.opentable.com/restref/client/?rid=1473520&amp;dateTime=2026-12-11T19:00&amp;partySize=2" target="_blank" rel="noopener" data-ends="2026-12-12T05:00:00Z">
+            <img src="assets/promo-toydrive-dec11.jpg" alt="Holiday Happy Hour Comedy Toy Drive, hosted by VJ &amp; Fernando Uribe — Fri Dec 11, 2026, 7 PM to 1 AM. Live comedy 7:30 to 9 PM with Vic Cedeño and Laz Vic, comedy host Mario Lucena. DJ Oz 9 PM till closing. No cover, bring one new unwrapped toy per person. Reserve your table: DM @vjlocalcelebrities, Fernando: 201-993-8623, Fuego: 201-455-6055. Mention the Toy Drive when reserving. 921 John F. Kennedy Blvd, North Bergen, NJ 07047. Free parking, valet parking." loading="lazy">
+          </a>
+          <a class="upcoming-flyer" href="https://www.opentable.com/restref/client/?rid=1473520&amp;dateTime=2026-12-25T19:00&amp;partySize=2" target="_blank" rel="noopener" data-ends="2026-12-26T05:00:00Z">
+            <img src="assets/promo-santa-dec25.jpg" alt="Christmas Night with Santa at Fuego Steakhouse &amp; Bar — Friday, Dec 25, 2026, Christmas Day. Photos with Santa, live raffles, holiday cocktails, DJ and dancing. 921 John F. Kennedy Blvd, North Bergen, NJ. Reserve: 201-455-6055." loading="lazy">
+          </a>
+          <a class="upcoming-flyer" href="contact.html" data-ends="2027-01-01T05:00:00Z">
+            <video src="assets/promo-nye-dec31.mp4" poster="assets/promo-nye-dec31.jpg" muted autoplay loop playsinline preload="metadata" aria-label="New Year&#8217;s Eve Party, Cheers to 2027 — Thursday, Dec 31, 8 PM to midnight. Tickets: adults $175, kids $100. Live entertainment and raffles. All included: dinner, open bar, 12 lucky grapes, champagne toast at midnight. Tickets are selling fast, buy yours at the restaurant. 921 John F. Kennedy Blvd, North Bergen, NJ. Reserve 201-455-6055."></video>
           </a>
           <a class="upcoming-flyer" id="ladiesNightFlyer" href="https://www.opentable.com/restref/client/?rid=1473520" target="_blank" rel="noopener">
             <img src="assets/promo-ladies-night.jpg" alt="Fuego Ladies&#8217; Night — every Thursday, 7 PM to 11 PM. Ladies receive their first cocktail complimentary. Live DJ — DJ OZ. So grab your girls and make Thursday your night at Fuego. (201) 455-6055, 921 John F. Kennedy Blvd, North Bergen, NJ." loading="lazy">

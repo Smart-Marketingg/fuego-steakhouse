@@ -31,7 +31,10 @@
     '2026-11-24': [{ title: 'Friendsgiving Feast · Happy Hour All Day', time: 'All day' }],
     '2026-11-26': [{ title: 'Thanksgiving · Full Menu', time: 'All day' }],
     '2026-11-27': [{ title: 'Latin Jazz · Oriente López Trio', time: '7:00 PM – 9:30 PM' }],
-    '2026-11-28': [{ title: 'DJ Alex Pro', time: '9:30 PM – 1:30 AM' }]
+    '2026-11-28': [{ title: 'DJ Alex Pro', time: '9:30 PM – 1:30 AM' }],
+    '2026-12-11': [{ title: 'Holiday Happy Hour Comedy Toy Drive', time: '7:00 PM – 1:00 AM' }],
+    '2026-12-25': [{ title: 'Christmas Night with Santa', time: '' }],
+    '2026-12-31': [{ title: "New Year's Eve Party · Cheers to 2027", time: '8:00 PM – 12:00 AM' }]
   };
 
   var view = new Date(); view.setDate(1);
